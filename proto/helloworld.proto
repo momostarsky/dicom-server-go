@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option go_package = "./proto"; // 指定生成 Go 代码的包路径
+
+package helloworld;
+
+// 定义服务
+service Greeter {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+}
+
+// 请求消息
+message HelloRequest {
+  string name = 1;
+}
+
+// 响应消息
+message HelloResponse {
+  string message = 1;
+}
