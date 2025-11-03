@@ -10,12 +10,12 @@ import (
 	"github.com/aws/aws-sdk-go/service/s3"
 )
 
-type JdcloudUploader struct {
+type SW3cloudUploader struct {
 	bucket string
 	client *s3.S3
 }
 
-func NewJdcloudUploader(endpoint, accessKeyID, accessKeySecret, bucket string) (*JdcloudUploader, error) {
+func NewJdcloudUploader(endpoint, accessKeyID, accessKeySecret, bucket string) (*SW3cloudUploader, error) {
 	creds := credentials.NewStaticCredentials(accessKeyID, accessKeySecret, "")
 	_, err := creds.Get()
 
@@ -27,12 +27,12 @@ func NewJdcloudUploader(endpoint, accessKeyID, accessKeySecret, bucket string) (
 	}
 
 	client := s3.New(session.New(config))
-	return &JdcloudUploader{
+	return &SW3cloudUploader{
 		bucket: bucket,
 		client: client,
 	}, err
 }
-func (a *JdcloudUploader) UploadFile(filePath, objectKey string, storageClass StorageClass) (bool, error) {
+func (a *SW3cloudUploader) UploadFile(filePath, objectKey string, storageClass ObjectStorageClass) (bool, error) {
 	// 打开本地文件
 	file, err := os.Open(filePath)
 	if err != nil {
@@ -47,11 +47,11 @@ func (a *JdcloudUploader) UploadFile(filePath, objectKey string, storageClass St
 	// 设置存储类型
 	var storageClassStr string
 	switch storageClass {
-	case StorageClassArchive:
+	case Archive:
 		storageClassStr = "ARCHIVE"
-	case StorageClassCold:
+	case Cold:
 		storageClassStr = "COLD"
-	case StorageClassStandard:
+	case Standard:
 		storageClassStr = "STANDARD"
 	default:
 		storageClassStr = "STANDARD"

@@ -41,7 +41,7 @@ func NewS3CompatibleUploader(endpoint, region, accessKey, secretKey, bucket stri
 	}, nil
 }
 
-func (s *S3CompatibleUploader) UploadFile(filePath, objectKey string, storageClass StorageClass) (bool, error) {
+func (s *S3CompatibleUploader) UploadFile(filePath, objectKey string, storageClass ObjectStorageClass) (bool, error) {
 	file, err := os.Open(filePath)
 	if err != nil {
 		return false, err
@@ -55,11 +55,11 @@ func (s *S3CompatibleUploader) UploadFile(filePath, objectKey string, storageCla
 
 	var sc types.StorageClass
 	switch storageClass {
-	case StorageClassStandard:
+	case Standard:
 		sc = types.StorageClassStandard
-	case StorageClassArchive:
+	case Archive:
 		sc = types.StorageClassDeepArchive // 或根据厂商调整，如 "ARCHIVE"
-	case StorageClassCold:
+	case Cold:
 		sc = types.StorageClassSnow // 或 "COLD"
 	default:
 		sc = types.StorageClassStandard

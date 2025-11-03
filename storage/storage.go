@@ -1,15 +1,15 @@
 // storage/storage.go
 package storage
 
-type StorageClass string
+type ObjectStorageClass string
 
 const (
-	StorageClassStandard StorageClass = "STANDARD"
-	StorageClassArchive  StorageClass = "ARCHIVE"
-	StorageClassCold     StorageClass = "COLD"
+	Standard ObjectStorageClass = "STANDARD"
+	Archive  ObjectStorageClass = "ARCHIVE"
+	Cold     ObjectStorageClass = "COLD"
 )
 
 // Uploader 定义上传接口
 type Uploader interface {
-	UploadFile(filePath string, objectKey string, storageClass StorageClass) (bool, error)
+	UploadFile(filePath string, objectKey string, storageClass ObjectStorageClass) (bool, error)
 }

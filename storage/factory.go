@@ -27,14 +27,16 @@ func NewUploaderFromEnv() (Uploader, error) {
 			os.Getenv("HUAWEI_SECRET_KEY"),
 			os.Getenv("HUAWEI_OBS_BUCKET"),
 		)
+	case "cucloud": //中国联通云
 	case "jdcloud": //京东云OBS
+	case "ctyun": //天翼云(ctyun.cn)
 		return NewJdcloudUploader(
 			os.Getenv("JD_CLOUD_ENDPOINT"),
 			os.Getenv("JD_CLOUD_ACCESS_KEY"),
 			os.Getenv("JD_CLOUD_SECRET_KEY"),
 			os.Getenv("JD_CLOUD_BUCKET"),
 		)
-	case "ctyun": //天翼云(ctyun.cn)
+	case "s3compatible": //天翼云(ctyun.cn)
 		// 假设这些云兼容 S3
 		return NewS3CompatibleUploader(
 			os.Getenv("CTYUN_ENDPOINT"),
@@ -43,25 +45,8 @@ func NewUploaderFromEnv() (Uploader, error) {
 			os.Getenv("CTYUN_SECRET_KEY"),
 			os.Getenv("CTYUN_BUCKET"),
 		)
-	case "union": //联通(ctyun.cn)
-		// 假设这些云兼容 S3
-		return NewS3CompatibleUploader(
-			os.Getenv("UNION_ENDPOINT"),
-			os.Getenv("UNION_REGION"),
-			os.Getenv("UNION_ACCESS_KEY"),
-			os.Getenv("UNION_SECRET_KEY"),
-			os.Getenv("UNION_BUCKET"),
-		)
-	case "mobile": //移动云(ctyun.cn)
-		// 假设这些云兼容 S3
-		return NewS3CompatibleUploader(
-			os.Getenv("MOBILE_ENDPOINT"),
-			os.Getenv("MOBILE_REGION"),
-			os.Getenv("MOBILE_ACCESS_KEY"),
-			os.Getenv("MOBILE_SECRET_KEY"),
-			os.Getenv("MOBILE_BUCKET"),
-		)
 	default:
 		return nil, fmt.Errorf("unsupported cloud provider: %s", provider)
 	}
+	return nil, fmt.Errorf("unsupported cloud provider: %s", provider)
 }

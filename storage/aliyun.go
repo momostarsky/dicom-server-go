@@ -20,7 +20,7 @@ func NewAliyunUploader(endpoint, accessKeyID, accessKeySecret, bucket string) (*
 	return &AliyunUploader{client: client, bucket: bucket}, nil
 }
 
-func (a *AliyunUploader) UploadFile(filePath, objectKey string, storageClass StorageClass) (bool, error) {
+func (a *AliyunUploader) UploadFile(filePath, objectKey string, storageClass ObjectStorageClass) (bool, error) {
 	bucket, err := a.client.Bucket(a.bucket)
 	if err != nil {
 		return false, err
@@ -28,11 +28,11 @@ func (a *AliyunUploader) UploadFile(filePath, objectKey string, storageClass Sto
 
 	var options []oss.Option
 	switch storageClass {
-	case StorageClassArchive:
+	case Archive:
 		options = append(options, oss.ObjectStorageClass(oss.StorageArchive))
-	case StorageClassCold:
+	case Cold:
 		options = append(options, oss.ObjectStorageClass(oss.StorageColdArchive))
-	case StorageClassStandard:
+	case Standard:
 		options = append(options, oss.ObjectStorageClass(oss.StorageStandard))
 	default:
 		options = append(options, oss.ObjectStorageClass(oss.StorageStandard))

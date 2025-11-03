@@ -17,18 +17,18 @@ func NewHuaweiUploader(endpoint, accessKey, secretKey, bucket string) (*HuaweiUp
 	return &HuaweiUploader{client: client, bucket: bucket}, nil
 }
 
-func (h *HuaweiUploader) UploadFile(filePath, objectKey string, storageClass StorageClass) (bool, error) {
+func (h *HuaweiUploader) UploadFile(filePath, objectKey string, storageClass ObjectStorageClass) (bool, error) {
 	input := &obs.PutFileInput{}
 	input.Bucket = h.bucket
 	input.Key = objectKey
 	input.SourceFile = filePath
 
 	switch storageClass {
-	case StorageClassStandard:
+	case Standard:
 		input.StorageClass = obs.StorageClassStandard
-	case StorageClassArchive:
+	case Archive:
 		input.StorageClass = obs.StorageClassDeepArchive
-	case StorageClassCold:
+	case Cold:
 		input.StorageClass = obs.StorageClassCold
 	default:
 		input.StorageClass = obs.StorageClassStandard
